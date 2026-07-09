@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'pie_chart_screen.dart';
 import 'age_group_bar_chart_screen.dart';
 import 'key_health_indicator_screen.dart';
-
+import 'village_summary_dialog.dart';
 class ChartWidget extends StatelessWidget {
   const ChartWidget({super.key});
 
@@ -89,6 +89,11 @@ class ChartWidget extends StatelessWidget {
             MaterialPageRoute(
               builder: (context) => const KeyHealthIndicatorScreen(),
             ),
+          );
+        } else if (title == "Village Summary") {
+          showDialog(
+            context: context,
+            builder: (context) => const VillageSummaryDialog(),
           );
         }
       },

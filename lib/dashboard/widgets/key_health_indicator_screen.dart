@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'health_indicator_list_screen.dart';
 
 class KeyHealthIndicatorScreen extends StatelessWidget {
   const KeyHealthIndicatorScreen({super.key});
@@ -80,59 +81,67 @@ class KeyHealthIndicatorScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final item = healthData[index];
 
-          return Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey.shade300),
-              color: Colors.white,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Text(
-                    item["title"],
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13,
+          return InkWell(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => HealthIndicatorListScreen(
+                    title: item["title"],
+                  ),
+                ),
+              );
+            },
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey.shade300),
+                color: Colors.white,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Text(
+                      item["title"],
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                        color: item["color"],
+                      ),
+                    ),
+                    Text(
+                      item["subTitle"],
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Colors.black54,
+                      ),
+                    ),
+                    Icon(
+                      item["icon"],
                       color: item["color"],
+                      size: 36,
                     ),
-                  ),
-
-                  Text(
-                    item["subTitle"],
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 10,
-                      color: Colors.black54,
+                    Text(
+                      item["value"],
+                      style: TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.bold,
+                        color: item["color"],
+                      ),
                     ),
-                  ),
-
-                  Icon(
-                    item["icon"],
-                    color: item["color"],
-                    size: 36,
-                  ),
-
-                  Text(
-                    item["value"],
-                    style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.bold,
-                      color: item["color"],
+                    Text(
+                      item["percent"],
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: item["color"],
+                      ),
                     ),
-                  ),
-
-                  Text(
-                    item["percent"],
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: item["color"],
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );

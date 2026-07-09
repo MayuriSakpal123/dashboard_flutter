@@ -94,8 +94,7 @@ class _FilterWidgetState extends State<FilterWidget> {
 
   // ---------------- UI ----------------
 
-  @override
-  @override
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
