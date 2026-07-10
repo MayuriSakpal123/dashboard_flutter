@@ -3,6 +3,7 @@ import 'pie_chart_screen.dart';
 import 'age_group_bar_chart_screen.dart';
 import 'key_health_indicator_screen.dart';
 import 'village_summary_dialog.dart';
+
 class ChartWidget extends StatelessWidget {
   const ChartWidget({super.key});
 
@@ -25,7 +26,6 @@ class ChartWidget extends StatelessWidget {
               Colors.blue,
             ),
           ),
-
           SizedBox(
             width: cardWidth,
             child: _buildChartCard(
@@ -35,7 +35,6 @@ class ChartWidget extends StatelessWidget {
               Colors.green,
             ),
           ),
-
           SizedBox(
             width: cardWidth,
             child: _buildChartCard(
@@ -45,13 +44,12 @@ class ChartWidget extends StatelessWidget {
               Colors.orange,
             ),
           ),
-
           SizedBox(
             width: cardWidth,
             child: _buildChartCard(
               context,
               "Village Summary",
-              Icons.summarize,
+              Icons.equalizer,
               Colors.red,
             ),
           ),
@@ -73,27 +71,27 @@ class ChartWidget extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => const PieChartScreen(),
+              builder: (_) => const PieChartScreen(),
             ),
           );
         } else if (title == "AGE GROUP DISTRIBUTION") {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => const AgeGroupBarChartScreen(),
+              builder: (_) => const AgeGroupBarChartScreen(),
             ),
           );
         } else if (title == "Health Indicators") {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => const KeyHealthIndicatorScreen(),
+              builder: (_) => const KeyHealthIndicatorScreen(),
             ),
           );
         } else if (title == "Village Summary") {
           showDialog(
             context: context,
-            builder: (context) => const VillageSummaryDialog(),
+            builder: (_) => const VillageSummaryDialog(),
           );
         }
       },
@@ -112,7 +110,7 @@ class ChartWidget extends StatelessWidget {
           ],
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
@@ -129,7 +127,6 @@ class ChartWidget extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
                     ),
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -137,22 +134,42 @@ class ChartWidget extends StatelessWidget {
 
             const Spacer(),
 
-            Icon(
-              icon,
-              size: 45,
-              color: color.withOpacity(0.5),
-            ),
-
-            const SizedBox(height: 8),
+            if (title == "Village Summary")
+              const Center(
+                child: SizedBox(
+                  width: 100,
+                  height: 45,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _MiniBar(1.0),
+                      SizedBox(height: 4),
+                      _MiniBar(0.80),
+                      SizedBox(height: 4),
+                      _MiniBar(0.70),
+                    ],
+                  ),
+                ),
+              )
+            else
+              Center(
+                child: Icon(
+                  icon,
+                  size: 45,
+                  color: color.withOpacity(0.5),
+                ),
+              ),
+            const SizedBox(height: 10),
 
             Text(
               title == "HOUSEHOLDS BY TRIBE"
                   ? "Tap to View Pie Chart"
                   : title == "AGE GROUP DISTRIBUTION"
                   ? "Tap to View Bar Chart"
-                  : title == "Key Health Indicators"
+                  : title == "Health Indicators"
                   ? "Tap to View Health Indicators"
-                  : "Chart will be displayed here",
+                  : "Tap to View Village Summary",
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: Colors.grey,
@@ -160,6 +177,27 @@ class ChartWidget extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MiniBar extends StatelessWidget {
+  final double value;
+
+  const _MiniBar(this.value, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: LinearProgressIndicator(
+        value: value,
+        minHeight: 5,
+        backgroundColor: const Color(0xFFEAF4FF),
+        valueColor: const AlwaysStoppedAnimation<Color>(
+          Color(0xFF2196F3),
         ),
       ),
     );

@@ -10,6 +10,7 @@ import 'widgets/village_summary_dialog.dart';
 import 'package:intl/intl.dart';
 import 'widgets/line_chart_widget.dart';
 
+
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
